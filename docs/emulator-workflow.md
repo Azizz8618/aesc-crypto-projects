@@ -214,6 +214,12 @@ input.txt`, ожидание `СМ1П`, `do dispak.ini`, `set cpu req`, пода
 6. **Графический экстракод.** `run-gp-star.py` с `GPSTAR_DECK` и
    `GPSTAR_CPU_DEBUG=1`; разбор цепочки в
    `simh/BESM6/doc/ЭК-ТРАССИРОВКА.md:1-90`.
+7. **NanoLang → P2C.** `sh tools/nano2p2c/run-e2e.sh
+   tools/nano2p2c/examples/arith.nano 42` и остальные девять эталонов:
+   модуль собирается `pas2c`, прогоняется в Дубне и dispak, вывод сверяется
+   с нативной программой NanoLang (сравнение в верхнем регистре). Ожидаемые
+   выдачи и диагностические отказы — в
+   [nanolang-methodology.md](nanolang-methodology.md).
 
 ## 5. Особенности выполнения отдельных задач
 
@@ -309,6 +315,7 @@ input.txt`, ожидание `СМ1П`, `do dispak.ini`, `set cpu req`, пода
 | Запуск simh, tracing CPU/MD, SVS | simh | `BESM6/README/README.md`, `SVS/Tracing.md` |
 | Мост ЭК 050 ↔ guest-диспетчер | simh | `BESM6/doc/ЭК-ТРАССИРОВКА.md` |
 | PERSO 2348, Pascal/FOREX | pascal-re, re-dispak | `PERSO.md`, `rukava.be` |
+| Мост NanoLang → P2C, теневые прогоны | этот проект | `tools/nano2p2c/README.md`, `tools/nano2p2c/run-e2e.sh`, `docs/nanolang-methodology.md` |
 | Сценарий Глиссада | re-glissade | `docs/PAKET.TXT`, `docs/KAK-IGRAT.md` |
 | ЕМВС, КВП, КАДОПАМ, ДКС | этот проект | `docs/emvs/EMVS-ADJACENT-PROJECTS.md` |
 
@@ -316,6 +323,9 @@ input.txt`, ожидание `СМ1П`, `do dispak.ini`, `set cpu req`, пода
 
 - Часть сведений взята из описаний проектов без повторного прогона
   эмулятора; если эмулятор не запускался, это указано в источнике.
+- Проверки NanoLang → P2C используют рабочие копии томов из `~/.besm6`;
+  эталонные тома `/usr/local/share/besm6` не меняются (подробности — в
+  [nanolang-methodology.md](nanolang-methodology.md)).
 - `ctest -N` в dispak показывает 52 теста (`tests/CMakeLists.txt:1-57`),
   тогда как документация называет 51 (`docs/СБОРКА.md:39`, `AGENTS.md:139`).
 - `simh/BESM6/demo/dispak.ini:48-57,71-100` содержит неразрешённые

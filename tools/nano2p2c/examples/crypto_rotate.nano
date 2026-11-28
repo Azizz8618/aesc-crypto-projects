@@ -1,0 +1,18 @@
+fn rot4(v: int) -> int {
+    if (>= v 8) { return (+ (* (- v 8) 2) 1) } else { return (* v 2) }
+}
+
+shadow rot4 {
+    assert (== (rot4 5) 10)
+    assert (== (rot4 12) 9)
+}
+
+fn main() -> int {
+    (println (rot4 5))
+    (println (rot4 12))
+    return 0
+}
+
+shadow main {
+    assert true
+}

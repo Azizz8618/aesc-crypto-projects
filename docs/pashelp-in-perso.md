@@ -114,3 +114,6 @@ HELLO FROM P2C!
 
 `*LIBRA:13` и `*LIBRA:41` удалены из рабочей колоды; `PASHELP`, `PASCOMPL`,
 `CCOM` и libc берутся из одной PERSO-библиотеки в зоне `3600₈` тома 2348.
+
+См. также [nanolang-methodology.md](nanolang-methodology.md): полная цепочка
+NanoLang → P2C → PERSO → simh и контрольные суммы тома 2348.

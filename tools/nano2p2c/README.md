@@ -134,3 +134,8 @@ PASS (dispak): nanolang and BESM-6 agree: 42
 
 Инструмент зарегистрирован в [docs/toolkit.md](../../docs/toolkit.md) и в
 таблице инструментов [README.md](../../README.md).
+
+Методика воспроизведения, ожидаемые выдачи всех десяти эталонов (шесть
+базовых и четыре криптографических), отказы и проверка на simh с
+PERSO-библиотекой — в
+[docs/nanolang-methodology.md](../../docs/nanolang-methodology.md).

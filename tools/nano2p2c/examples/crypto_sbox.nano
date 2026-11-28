@@ -1,0 +1,24 @@
+fn sbox2(x: int) -> int {
+    if (== x 0) { return 2 } else {
+        if (== x 1) { return 0 } else {
+            if (== x 2) { return 3 } else { return 1 }
+        }
+    }
+}
+
+shadow sbox2 {
+    assert (== (sbox2 0) 2)
+    assert (== (sbox2 1) 0)
+    assert (== (sbox2 2) 3)
+    assert (== (sbox2 3) 1)
+}
+
+fn main() -> int {
+    (println (sbox2 2))
+    (println (sbox2 3))
+    return 0
+}
+
+shadow main {
+    assert true
+}

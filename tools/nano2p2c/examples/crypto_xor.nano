@@ -1,0 +1,57 @@
+fn bit_at(v: int, t: int) -> int {
+    if (>= v t) { return 1 } else { return 0 }
+}
+
+shadow bit_at {
+    assert (== (bit_at 11 8) 1)
+    assert (== (bit_at 3 8) 0)
+}
+
+fn xbit(a: int, b: int) -> int {
+    return (- (+ a b) (* 2 (* a b)))
+}
+
+shadow xbit {
+    assert (== (xbit 1 1) 0)
+    assert (== (xbit 1 0) 1)
+}
+
+fn xor4(x: int, y: int) -> int {
+    let mut a: int = x
+    let mut b: int = y
+    let mut out: int = 0
+    let mut ba: int = (bit_at a 8)
+    let mut bb: int = (bit_at b 8)
+    set out (+ out (* 8 (xbit ba bb)))
+    set a (- a (* 8 ba))
+    set b (- b (* 8 bb))
+    set ba (bit_at a 4)
+    set bb (bit_at b 4)
+    set out (+ out (* 4 (xbit ba bb)))
+    set a (- a (* 4 ba))
+    set b (- b (* 4 bb))
+    set ba (bit_at a 2)
+    set bb (bit_at b 2)
+    set out (+ out (* 2 (xbit ba bb)))
+    set a (- a (* 2 ba))
+    set b (- b (* 2 bb))
+    set ba (bit_at a 1)
+    set bb (bit_at b 1)
+    set out (+ out (xbit ba bb))
+    return out
+}
+
+shadow xor4 {
+    assert (== (xor4 11 6) 13)
+    assert (== (xor4 15 15) 0)
+}
+
+fn main() -> int {
+    (println (xor4 11 6))
+    (println (xor4 15 15))
+    return 0
+}
+
+shadow main {
+    assert true
+}

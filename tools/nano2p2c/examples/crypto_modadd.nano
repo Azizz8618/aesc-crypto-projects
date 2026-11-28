@@ -1,0 +1,19 @@
+fn mod256_add(a: int, b: int) -> int {
+    let mut sum: int = (+ a b)
+    if (>= sum 256) { return (- sum 256) } else { return sum }
+}
+
+shadow mod256_add {
+    assert (== (mod256_add 200 100) 44)
+    assert (== (mod256_add 30 40) 70)
+}
+
+fn main() -> int {
+    (println (mod256_add 200 100))
+    (println (mod256_add 30 40))
+    return 0
+}
+
+shadow main {
+    assert true
+}

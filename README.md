@@ -47,10 +47,13 @@
    какие работы закрыты.
 7. [docs/git-bundle.md](docs/git-bundle.md) — как изменения переносятся
    связками git bundle между рабочим хранилищем версий и GitHub.
+8. [docs/nanolang-methodology.md](docs/nanolang-methodology.md) — как собрать
+   программу на NanoLang через P2C и проверить её на БЭСМ-6; контракт моста —
+   [tools/nano2p2c/README.md](tools/nano2p2c/README.md).
 
-Терминология (АРФА, экстракод 070, БЕМШ, зона тома и так далее) собрана
-в [docs/glossary.md](docs/glossary.md); нормативные документы и литература —
-в [docs/materials.md](docs/materials.md).
+Терминология (АРФА, экстракод 070, БЕМШ, зона тома, NanoLang, P2C и так
+далее) собрана в [docs/glossary.md](docs/glossary.md); нормативные документы
+и литература — в [docs/materials.md](docs/materials.md).
 Схема ЕМВС НИТИ и потоки данных между машинами комплекса разобраны в [docs/emvs/EMVS-NITI-NETWORK.md](docs/emvs/EMVS-NITI-NETWORK.md). Состояние реконструкции каналов в смежных проектах - [docs/emvs/EMVS-ADJACENT-PROJECTS.md](docs/emvs/EMVS-ADJACENT-PROJECTS.md).
 
 ## Инструментарий
@@ -84,7 +87,7 @@
 | kalah-re | Игра КАЛАХ: исходник на Паскале-Мониторе, сборка на 2061 и C++-порт | [github.com/Azizz8618/kalah-re](https://github.com/Azizz8618/kalah-re) |
 | ie15 | Эмулятор текстового видеотерминала «Электроника 15ИЭ-00-013» — учебные диалоговые средства | [github.com/Azizz8618/ie15](https://github.com/Azizz8618/ie15) |
 | mc-7401 | Эмулятор растрового графического терминала «Электроника МС 7401» — учебные диалоговые средства | [github.com/Azizz8618/mc-7401](https://github.com/Azizz8618/mc-7401) |
-| nano2p2c | Мост NanoLang → C → диалект P2C компилятора pas2c → объектный модуль БЭСМ-6 для Дубны/dispak | локально: `tools/nano2p2c/` |
+| nano2p2c | Мост NanoLang → C → диалект P2C компилятора pas2c → объектный модуль БЭСМ-6 для Дубны/dispak; 10 эталонов и контролируемые отказы | локально: `tools/nano2p2c/`, методика [docs/nanolang-methodology.md](docs/nanolang-methodology.md) |
 
 Полное описание с назначением, составом и ролью каждого проекта — в
 [docs/toolkit.md](docs/toolkit.md).
@@ -145,6 +148,7 @@ aesc-crypto-projects/
 ├── CONTRIBUTING.md      — правила работы, порядок сдачи и приёмки задач
 ├── docs/
 │   ├── methodology.md   — методология учебно-экспериментальной среды
+│   ├── nanolang-methodology.md — мост NanoLang → P2C → БЭСМ-6, проверки
 │   ├── cost-optimization.md: оптимизация расходов по направлениям работ
 │   ├── plan-overview.md — план внедрения: требования, архитектура, алгоритмы
 │   ├── stages.md        — этапы, контроль и приёмка, контрольные векторы
