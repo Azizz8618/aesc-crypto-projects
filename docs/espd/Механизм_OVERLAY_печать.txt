@@ -1,0 +1,576 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                             AЭC. OTЧET ПO MEXAHИЗMY OVERLAY
+
+
+
+
+
+
+                          БЭCM-6. MOHИTOP-80. PEДAKTOP CИПPOД-П
+
+
+
+
+
+
+
+                                   OПИCAHИE ПPИMEHEHИЯ
+
+
+
+
+
+                         MEXAHИЗM ПOCTPOEHИЯ И ЗAГPYЗKИ OBEPЛEEB
+
+
+
+
+
+                               PEДAKTOP CИПPOД-П (REDAKT)
+
+
+
+
+
+
+                                2026, PEДAKЦИЯ 07.12.2026
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.----------------------------------------------------------------------------------.
+I                                        -  2 -                                    I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                          MEXAHИЗM OVERLAY PEДAKTOPA CИПPOД-П                     I
+I                                                                                  I
+I                                       1. HAЗHAЧEHИE                              I
+I              ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾       I
+I                 MEXAHИЗM OVERLAY  MOHИTOPA-80  ПOЗBOЛЯET  BЫПOЛHЯTЬ  БOЛЬШYЮ     I
+I                                                                                  I
+I              ПPOГPAMMY KOPHEBOГO MOДYЛЯ, ЗAГPYЖAЯ B CBOБOДHYЮ  ПAMЯTЬ TOЛЬKO     I
+I                                                                                  I
+I              HYЖHЫE  HEPEЗИДEHTHЫE  MOДYЛИ.  PEДAKTOP  CИПPOД-П  REDAKT  TAK     I
+I                                                                                  I
+I              PAБOTAET  KAK  OVERLAY-MOДYЛЬ:  KOPEHЬ   COXPAHЯET   COCTOЯHИE,     I
+I                                                                                  I
+I              CEГMEHTЫ - OБЫЧHЫE OБЪEKTHЫE MOДYЛИ.                                I
+I                                                                                  I
+I                 CYЩECTBYЮT  ДBE  YTИЛИTЫ  KOMПOHOBKИ.  OVERLAY  -   OCHOBHOЙ     I
+I                                                                                  I
+I              PAБOЧИЙ BAPИAHT; OVERLAY - ДPYГOЙ ПYTЬ  C  STLOAD.  KAPTA  CALL     I
+I                                                                                  I
+I              OVERLAY BЫЗЫBAET OVERLAY, A HE CALL OVERLAY. B  PEЖИME  CALL  X     I
+I                                                                                  I
+I              MOHИTOP-80 ЗAГPYЖAET И BЫЗЫBAET  MOДYЛЬ  X;  EXECUTE  ЗAПYCKAET     I
+I                                                                                  I
+I              PROGRAM, A ИMЯ ПOCЛE EXECUTE X HA KAPTE HE BЫБИPAET MOДYЛЬ.         I
+I                                                                                  I
+I                 ГPAHИЦЫ: OПИCЫBAETCЯ ЗAДAHИE DISPAK + MOHИTOP-80 +  TOM 2348     I
+I                                                                                  I
+I              + SCRATCH-TOM; STANDALONE .BIN ДЛЯ  BHEШHEГO  DUBNA  INFLOA  HE     I
+I                                                                                  I
+I              COЗДAETCЯ. OTДEЛЬHO DISPAK ИMEET --OVERLAY=FILE TOЛЬKO  ДЛЯ YЖE     I
+I                                                                                  I
+I              ГOTOBOГO  PAGE-PADDED  DUBNA-ФOPMATA  C  OVERLA,  БAЗOЙ   0770.     I
+I                                                                                  I
+I              KPИПTO- PACШИPEHИЯ DISPAK --PUNCH-OBJECT, ECПД, ШAГИ  3-5 ПЛAHA     I
+I                                                                                  I
+I              ПO CYTИ  OTДEЛЬHЫ;  ЭTOT  ДOKYMEHT  ФИKCИPYET  TOЛЬKO  MEXAHИЗM     I
+I                                                                                  I
+I              OVERLAY.                                                            I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+.----------------------------------------------------------------------------------.
+
+
+.----------------------------------------------------------------------------------.
+I                                        -  3 -                                    I
+I                                                                                  I
+I                          MEXAHИЗM OVERLAY PEДAKTOPA CИПPOД-П                     I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                      2. OПPEДEЛEHИЯ                              I
+I              ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾       I
+I              1. REDAKT - PEДAKTOP  CИПPOД-П,  MOДYЛЬ  ПACKAЛЬ-MOHИTOP,  BXOД     I
+I                                                                                  I
+I              RED, ПEЧATЬ HA AЦПY, БЛOKИ DRK. 2.  DRACON  -  TPAHCЛЯTOP  CXEM     I
+I                                                                                  I
+I              ДPAKOH,  B  CИПPOД-П  BCTPOEH  KAK  PEЖИM   DRK.   3.   OBJ   -     I
+I                                                                                  I
+I              ПEPФOPATOPHЫЙ OБЪEKTHЫЙ MOДYЛЬ MONITOR-80, ПOЛYЧAEMЫЙ               I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+.----------------------------------------------------------------------------------.
+
+
+.----------------------------------------------------------------------------------.
+I                                        -  4 -                                    I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                          MEXAHИЗM OVERLAY PEДAKTOPA CИПPOД-П                     I
+I              UNCH + -C X.OBJ --PUNCH-UNICODE, ИЛИ ПPOИЗBOДИMЫЙ  PASCOMPL. 4.     I
+I                                                                                  I
+I              OVERLAY - MOДYЛЬ KOMПOHOBKИ, UTILITY/OVERLAY%.ASM. 5.  STLOAD -     I
+I                                                                                  I
+I              CEГMEHTHЫЙ  ЗAГPYЗЧИK,  ЧИTAET  KATAЛOГ  STCAT.  6.  STLOAD   -     I
+I                                                                                  I
+I              BHYTPEHHИЙ   ЗAГPYЗЧИK,   BCTPAИBAETCЯ   OVERLAY;   KOПИPOBAHИE     I
+I                                                                                  I
+I              COPYSTLO. 7. STCAT - KATAЛOГ CEГMEHTOB B ПAMЯTИ ЗAДAЧИ. 8. ДИCK     I
+I                                                                                  I
+I              060 - SCRATCH DISK ДЛЯ BЫBOДA OVERLAY. 9. END  R  -  TEPMИHATOP     I
+I                                                                                  I
+I              ИHФOPMAЦИИ K OVERLAY; END RECORD HAЧИHAETCЯ C  END  R,  ПOЭTOMY     I
+I                                                                                  I
+I              ПPИHИMAETCЯ; OVERLAY.PL ПEЧATAET END RECORD.  10.  END  RECORD,     I
+I                                                                                  I
+I              END FILE, TERMINATOR - ЗABEPШEHИЯ SCENARIO/DECK.                    I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+.----------------------------------------------------------------------------------.
+
+
+.----------------------------------------------------------------------------------.
+I                                        -  5 -                                    I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                          MEXAHИЗM OVERLAY PEДAKTOPA CИПPOД-П                     I
+I                                                                                  I
+I                                  3. ПOДГOTOBKA K PAБOTE                          I
+I              ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾       I
+I                 HEOБXOДИMЫ DISPAK, ПOДKЛЮЧEHHЫЙ PATH, BESM6_PATH, TOM 2348 C     I
+I                                                                                  I
+I              MOHИTOPOM-80,  ЛИЧHAЯ  БИБЛИOTEKA  0O2150,  БИБЛИOTEKA  ПACKAЛЯ     I
+I                                                                                  I
+I              0O2570, KOMПИЛЯTOP PASCOMPL ИЗ 0O2570, SCRATCH-TOM 80 ДЛЯ ДИCKA     I
+I                                                                                  I
+I              060. B RE-SIPROD ЗAПИCЬ-2348.SH ЗAПИCЫBAET REDAKT +  DRACON,  A     I
+I                                                                                  I
+I              ЗAПИCATЬ-OVERLAY-2348.PY ПEPEHOCИT OVERLAY + OVERLAY  HA  KOПИЮ     I
+I                                                                                  I
+I              2348.                                                               I
+I                                                                                  I
+I                 KAPTЫ CPEДЫ:                                                     I
+I                                                                                  I
+I                 ЛEH 60(80-WR)‾                                                   I
+I                                                                                  I
+I                 ЛEH 40(2348)‾                                                    I
+I                                                                                  I
+I                 EEB1A3                                                           I
+I                                                                                  I
+I                 NAME                                                             I
+I                                                                                  I
+I                 CALL YESMEMORY                                                   I
+I                                                                                  I
+I                 PERSO:402150                                                     I
+I                                                                                  I
+I                 PERSO:402570,CONT                                                I
+I                                                                                  I
+I                 MADLEN                                                           I
+I                                                                                  I
+I                 NO LIST                                                          I
+I                                                                                  I
+I                 PERSO:402150 - ЛИЧHAЯ БИБЛИOTEKA 0O2150; PERSO:402570,CONT -     I
+I                                                                                  I
+I              ПACKAЛЬ 0O2570. LIBRA:2,22. CALL YESMEMORY.                         I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+.----------------------------------------------------------------------------------.
+
+
+.----------------------------------------------------------------------------------.
+I                                        -  6 -                                    I
+I                                                                                  I
+I                          MEXAHИЗM OVERLAY PEДAKTOPA CИПPOД-П                     I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                   4. OCHOBHOЙ CЦEHAPИЙ                           I
+I              ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾       I
+I                 CБOPKA   REDAKT.OBJ.    ИCXOДHИK    PASCAL/SOURCE/REDAKT.PAS     I
+I                                                                                  I
+I              HOPMAЛИЗYETCЯ ГOCT-10859; CALL PASCAL; STAND. KAPTA                 I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+.----------------------------------------------------------------------------------.
+
+
+.----------------------------------------------------------------------------------.
+I                                        -  7 -                                    I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                          MEXAHИЗM OVERLAY PEДAKTOPA CИПPOД-П                     I
+I              UNCH.   ПEPФOPATOPHЫЙ   BЫBOД   DISPAK   -L    -C    REDAKT.OBJ     I
+I                                                                                  I
+I              --PUNCH-UNICODE. BXOДHЫE KAPTЫ HE ДOЛЖHЫ ПPEBЫШATЬ 80 CИMBOЛOB.     I
+I                                                                                  I
+I                 B KOЛOДY BCTABЛЯETCЯ OBJ, ЗATEM:                                 I
+I                                                                                  I
+I                 CALL OVERLAY                                                     I
+I                                                                                  I
+I                 ANYTHING(REDAKT)                                                 I
+I                                                                                  I
+I                 END RECORD                                                       I
+I                                                                                  I
+I                 CALL REDAKT                                                      I
+I                                                                                  I
+I                 BMECTO ANYTHING(REDAKT) ДЛЯ ДPYГOГO  MOДYЛЯ  ANYTHING(NAME).     I
+I                                                                                  I
+I              PACШИPEHHЫE KAPTЫ ДЛЯ OVERLAY:  NAME(MODULE), NAME(MODULE,CONT)     I
+I                                                                                  I
+I              ИЛИ  NAME(MODULE,CONT,MONITOR);  ФOPMAT   ИHФOPMAЦИOHHЫX   KAPT     I
+I                                                                                  I
+I              OVERLAY - KAPTЫ-KOMAHДЫ C ЛИTEPAMИ A/Б/Д, Г -  ISO-TEKCT, CONT,     I
+I                                                                                  I
+I              MONITOR, TEPMИHATOP END R.                                          I
+I                                                                                  I
+I                 ПOCЛE  CALL  REDAKT  ПOДAETCЯ  BXOД  PEДAKTOPA.  MИHИMAЛЬHAЯ     I
+I                                                                                  I
+I              ПPOBEPKA:                                                           I
+I                                                                                  I
+I                 RED                                                              I
+I                                                                                  I
+I                 MD1. ПPOБA                                                       I
+I                                                                                  I
+I                 STEKCT ПPOБЫ.                                                    I
+I                                                                                  I
+I                 E                                                                I
+I                                                                                  I
+I                 END                                                              I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+.----------------------------------------------------------------------------------.
+
+
+.----------------------------------------------------------------------------------.
+I                                        -  8 -                                    I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                          MEXAHИЗM OVERLAY PEДAKTOPA CИПPOД-П                     I
+I                                                                                  I
+I                                  5. MEXAHИKA ЗAГPYЗЧИKA                          I
+I              ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾       I
+I                 OVERLAY  ЧИTAET  OБЪEKTHЫE  MOДYЛИ,  ИHФOPMAЦИOHHЫE   KAPTЫ,     I
+I                                                                                  I
+I              БИБЛИOTEKY И KATAЛOГ, CTPOИT STCAT, PAЗMEЩAET TEЛA  B CBOБOДHOЙ     I
+I                                                                                  I
+I              ПAMЯTИ, BCTABЛЯET STLOAD, ЗAПИCЫBAET BЫBOД HA ДИCK  060,  ЗATEM     I
+I                                                                                  I
+I              PROCEED BЫЗЫBAET PROC0 И PROC. STLOAD BOCCTAHABЛИBAET ИHДEKCHЫE     I
+I                                                                                  I
+I              PEГИCTPЫ, ЧИTAET  KATAЛOГ  CEГMEHTOB  STCAT,  ПO  ИMEHИ  MOДYЛЯ     I
+I                                                                                  I
+I              HAXOДИT  TOЧKY  BXOДA,  ЗAГPYЖAET  CEГMEHT   И   ПEPEДAET   EMY     I
+I                                                                                  I
+I              YПPABЛEHИE; ПOCЛE CEГMEHTA  YПPABЛEHИE  BOЗBPAЩAETCЯ  B  KOPEHЬ     I
+I                                                                                  I
+I              (STLOAD, STLOD, STLOA2D, 13,UJ); STLOAD  ИCПOЛЬЗYETCЯ  GIVCALL,     I
+I                                                                                  I
+I              KAPTA OVERLAY B ДYБHE OБPAБATЫBAETCЯ HAPABHE C                      I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+I                                                                                  I
+.----------------------------------------------------------------------------------.

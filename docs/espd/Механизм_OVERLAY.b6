@@ -1,0 +1,249 @@
+шифр 419999 зс5^
+лен 40(2348)^
+ЕЕВ1А3
+*name
+*call yesmemory
+*perso:402150
+*perso:402570,cont
+*call redakt
+*RED
+*0STA*NN*1RL
+*4/
+*MDАЭС. ОТЧЕТ ПО МЕХАНИЗМУ OVERLAY
+*4/
+*TБЭСМ-6. МОНИТОР-80. РЕДАКТОР СИПРОД-П
+*3/
+*MDОПИСАНИЕ ПРИМЕНЕНИЯ
+*3/
+*MDМЕХАНИЗМ ПОСТРОЕНИЯ И ЗАГРУЗКИ ОВЕРЛЕЕВ
+*3/
+*MDРЕДАКТОР СИПРОД-П (REDAKT)
+*4/
+*MD2026, РЕДАКЦИЯ 07.12.2026
+*E
+*RED
+*0STA*RG*2N*1RL*0MCS5 63
+*0STPМЕХАНИЗМ OVERLAY РЕДАКТОРА СИПРОД-П
+*0RL
+*MD1. НАЗНАЧЕНИЕ
+*61RF^
+*/
+*1RL
+*SМеханизм OVERLAY Монитора-80 позволяет выполнять большую программу
+корневого модуля, загружая в свободную память только нужные
+нерезидентные модули. Редактор СИПРОД-П REDAKT так работает как
+OVERLAY-модуль: корень сохраняет состояние, сегменты - обычные
+объектные модули.
+*SСуществуют две утилиты компоновки. OVERLAY - основной рабочий
+вариант; OVERLAY - другой путь с STLOAD. Карта CALL OVERLAY
+вызывает OVERLAY, а не CALL OVERLAY. В режиме CALL X
+Монитор-80 загружает и вызывает модуль X; EXECUTE запускает
+PROGRAM, а имя после EXECUTE X на карте не выбирает модуль.
+*SГраницы: описывается задание DISPAK + Монитор-80 + том 2348 +
+SCRATCH-том; STANDALONE .BIN для внешнего DUBNA INFLOA не
+создаЕтся. Отдельно DISPAK имеет --OVERLAY=FILE только для уже
+готового PAGE-PADDED DUBNA-формата с OVERLA, базой 0770. Крипто-
+расширения DISPAK --PUNCH-OBJECT, ЕСПД, шаги 3-5 плана по сути
+отдельны; этот документ фиксирует только механизм OVERLAY.
+*E
+*RED
+*0STA*RG*1RL*0MCS5 63
+*0STPМЕХАНИЗМ OVERLAY РЕДАКТОРА СИПРОД-П
+*0RL
+*MD2. ОПРЕДЕЛЕНИЯ
+*61RF^
+*/
+*1RL
+1. REDAKT - редактор СИПРОД-П, модуль Паскаль-Монитор, вход
+RED, печать на АЦПУ, блоки DRK.
+2. DRACON - транслятор схем ДРАКОН, в СИПРОД-П встроен
+как режим DRK.
+3. OBJ - перфораторный объектный модуль MONITOR-80, получаемый
+*PUNCH + -C X.OBJ --PUNCH-UNICODE, или производимый PASCOMPL.
+4. OVERLAY - модуль компоновки, UTILITY/OVERLAY%.ASM.
+5. STLOAD - сегментный загрузчик, читает каталог STCAT.
+6. STLOAD - внутренний загрузчик, встраивается OVERLAY;
+копирование COPYSTLO.
+7. STCAT - каталог сегментов в памяти задачи.
+8. Диск 060 - SCRATCH DISK для вывода OVERLAY.
+9. END R - терминатор информации к OVERLAY; END RECORD
+начинается с END R, поэтому принимается; OVERLAY.PL печатает
+END RECORD.
+10. END RECORD, END FILE, TERMINATOR - завершения SCENARIO/DECK.
+*E
+*RED
+*0STA*RG*1RL*0MCS5 63
+*0STPМЕХАНИЗМ OVERLAY РЕДАКТОРА СИПРОД-П
+*0RL
+*MD3. ПОДГОТОВКА К РАБОТЕ
+*61RF^
+*/
+*1RL
+*SНеобходимы DISPAK, подключЕнный PATH, BESM6_PATH, том 2348
+с Монитором-80, личная библиотека 0O2150, библиотека Паскаля
+0O2570, компилятор PASCOMPL из 0O2570, SCRATCH-том 80 для
+диска 060. В RE-SIPROD запись-2348.SH записывает REDAKT +
+DRACON, а записать-OVERLAY-2348.PY переносит OVERLAY +
+OVERLAY на копию 2348.
+*SКарты среды:
+*SЛЕН 60(80-WR)^
+*SЛЕН 40(2348)^
+*SЕЕВ1А3
+*SNAME
+*SCALL YESMEMORY
+*SPERSO:402150
+*SPERSO:402570,CONT
+*SMADLEN
+*SNO LIST
+*SPERSO:402150 - личная библиотека 0O2150; PERSO:402570,CONT
+- Паскаль 0O2570. LIBRA:2,22. CALL YESMEMORY.
+*E
+*RED
+*0STA*RG*1RL*0MCS5 63
+*0STPМЕХАНИЗМ OVERLAY РЕДАКТОРА СИПРОД-П
+*0RL
+*MD4. ОСНОВНОЙ СЦЕНАРИЙ
+*61RF^
+*/
+*1RL
+*SСборка REDAKT.OBJ. Исходник PASCAL/SOURCE/REDAKT.PAS
+нормализуется ГОСТ-10859; CALL PASCAL; STAND. Карта
+*PUNCH. Перфораторный вывод DISPAK -L -C REDAKT.OBJ
+--PUNCH-UNICODE. Входные карты не должны превышать 80 символов.
+*SВ колоду вставляется OBJ, затем:
+*SCALL OVERLAY
+*S ANYTHING(REDAKT)
+*SEND RECORD
+*SCALL REDAKT
+*SВместо ANYTHING(REDAKT) для другого модуля ANYTHING(NAME).
+Расширенные карты для OVERLAY: NAME(MODULE), NAME(MODULE,CONT)
+или NAME(MODULE,CONT,MONITOR); формат информационных карт
+OVERLAY - карты-команды с литерами А/Б/Д, Г - ISO-текст, CONT,
+MONITOR, терминатор END R.
+*SПосле CALL REDAKT подаЕтся вход редактора. Минимальная проверка:
+*SRED
+*SMD1. ПРОБА
+*SSТЕКСТ ПРОБЫ.
+*SE
+*SEND
+*E
+*RED
+*0STA*RG*1RL*0MCS5 63
+*0STPМЕХАНИЗМ OVERLAY РЕДАКТОРА СИПРОД-П
+*0RL
+*MD5. МЕХАНИКА ЗАГРУЗЧИКА
+*61RF^
+*/
+*1RL
+*SOVERLAY читает объектные модули, информационные карты, библиотеку
+и каталог, строит STCAT, размещает тела в свободной памяти,
+вставляет STLOAD, записывает вывод на диск 060, затем
+PROCEED вызывает PROC0 и PROC. STLOAD восстанавливает
+индексные регистры, читает каталог сегментов STCAT, по имени
+модуля находит точку входа, загружает сегмент и передаЕт ему
+управление; после сегмента управление возвращается в корень
+(STLOAD, STLOD, STLOA2D, 13,UJ); STLOAD используется
+GIVCALL, карта OVERLAY в Дубне обрабатывается наравне с
+*EXECUTE. LIBDRUM контролирует место (МАЛО МЕСТА ДЛЯ
+OVERLAY); FIND0, FIND, COPY, COPYSTLO, PROC - внутренние
+шаги. GIVCALL обслуживает вызов модуля; MONITOR,
+MONCARD, REGIM//, STAND, LIBRA, LIBPUNCH - связка
+библиотеки. LIBSUB не рекомендуется для сборки этого оверлея.
+*SСостояние корня: сохранять статику и стек; возможность повторного
+входа проверяется отдельно. В СИПРОДе много DRK, поэтому нужна
+проверка повторного входа в сегменты.
+*E
+*RED
+*0STA*RG*1RL*0MCS5 63
+*0STPМЕХАНИЗМ OVERLAY РЕДАКТОРА СИПРОД-П
+*0RL
+*MD6. ГОТОВЫЙ СКРИПТ ДЛЯ РЕДАКТОРА
+*61RF^
+*/
+*1RL
+*SRE-SIPROD PASCAL/SCRIPTS/построить-OVERLAY-REDAKT.SH:
+*S DISPAK=/PATH/TO/DISPAK построить-OVERLAY-REDAKT.SH [SOURCE.PAS]
+[DOC.RED] [DECK.B6]
+*S- SOURCE.PAS - REDAKT.PAS или другой исходник; 
+*S- DOC.RED - входная разметка RED + E + END; пусто - проба;
+*S- DECK.B6 - сохранить колоду вместо запуска.
+*S VOL - SCRATCH (80), LU (40), DISPAK, BESM6_PATH, KEEP_OBJ=1.
+Скрипт переводит .PAS, получает REDAKT.OBJ,
+строит CALL OVERLAY + CALL REDAKT, PERSO, LIBRA, SCRATCH;
+нормализация ГОСТ применяется к исходнику и к DOC.RED.
+*SОтдельный общий инструмент MONITOR80-RE/TOOLS/OVERLAY-RUN.PL:
+*S OVERLAY-RUN.PL [-V] [-O SPEC]... VOLUME# ROOTMOD CALLNAME FILES.OBJ
+*S -V, -O, VOLUME#, ROOTMOD, CALLNAME, FILES, SCRATCH AUTO-CREATE.
+Он не собирает PASCAL OBJ, не добавляет PASCAL PERSO,
+не производит DUBNA BIN.
+*SКонверсия DISPAK OV2PAGE, DISK_MOUNT_OVERLAY, --OVERLAY,
+OVL2BIN, OVERLA, 0770, PAGE-PADDED DUBNA BIN - это
+отдельный маршрут; OV2PAGE для OVERLAY SCRATCH недостаточен.
+*E
+*RED
+*0STA*RG*1RL*0MCS5 63
+*0STPМЕХАНИЗМ OVERLAY РЕДАКТОРА СИПРОД-П
+*0RL
+*MD7. СООБЩЕНИЯ, ОШИБКИ, ПРОВЕРКА
+*61RF^
+*/
+*1RL
+1. ОТСУТСТВУЕТ X - модуль X не скомпонован, не найден в каталоге
+или неверное имя CALLNAME. 
+2. ОТСУТСТВУЕТ OVERLAY, ОТСУТСТВУЕТ OVERLAY, ОТСУТСТВУЕТ
+PROGRAM, ОТСУТСТВУЕТ MADLEN, ОТСУТСТВУЕТ ASSEM - неверная
+карта или неподключЕнная библиотека.
+3. ОШ.В ИНФ.СЛ.ЭКСТ, ОШ.В ИНФ.СЛ - PERSO требует LEN
+40(2348), CALL YESMEMORY, верные зоны.
+4. БЫЛИ ОШИБКИ В ИНФОРМАЦИИ К OVERLAY, ТАКАЯ КАРТА НИКУДА НЕ
+ГОДИТСЯ, ТАКОЙ КАТАЛОГ НЕ ГОДИТСЯ, МАЛО МЕСТА ДЛЯ OVERLAY.
+5. БЫЛИ OШИБKИ ПPИ TPAHCЛЯЦИИ ИЛИ B HAБИBKE, СЕРЬЕЗН=
+- проверить OBJ, сжать PAS, порядок STAND, PUNCH.
+6. MADLEN, не ASSEM, для вставки OBJ; CALL, не
+*EXECUTE; *CALL OVERLAY*, не *CALL OVERLAY; OVERLAY*, не
+OVERLAY.
+*SПриЕмка: колода завершается КОНЕЦ ЗАДАЧИ; нет ОТСУТСТВУЕТ,
+ОШ.В ИНФ, БЫЛИ ОШИБКИ, ERROR NR.; минимальный RED даЕт
+1. ПРОБА, ТЕКСТ ПРОБЫ.; DRK печатает ДРАКОН-схемы; DISPAK
+REGRESSIONS CTEST 55/55; RE-SIPROD REGRESSION FOR REDAKT; BYTE
+EXACT AGAINST RESIDENT REDAKT WHERE APPLICABLE.
+*E
+*RED
+*DRK
+ЗАГОЛОВОК: Компоновка REDAKT через OVERLAY
+ДЕЙСТВИЕ: Получить REDAKT.OBJ
+ДЕЙСТВИЕ: Вызвать CALL OVERLAY + CALL REDAKT
+КОНЕЦ
+*E
+*RED
+*DRK
+ЗАГОЛОВОК: Силуэт механизма OVERLAY
+
+ВЕТКА: Подготовка
+    ДЕЙСТВИЕ: Том 2348 + SCRATCH 80
+    ДЕЙСТВИЕ: PERSO + Паскаль
+    ДЕЙСТВИЕ: REDAKT.OBJ
+    АДРЕС: Компоновка
+
+ВЕТКА: Компоновка
+    ДЕЙСТВИЕ: OVERLAY
+    ДЕЙСТВИЕ: Запись DISK 060
+    ДЕЙСТВИЕ: Каталог сегментов
+    АДРЕС: Загрузка
+
+ВЕТКА: Загрузка
+    ДЕЙСТВИЕ: STLOAD / STLOAD
+    ДЕЙСТВИЕ: Каталог STCAT
+    ДЕЙСТВИЕ: Вернуться в корень
+    АДРЕС: Работа
+
+ВЕТКА: Работа
+    ДЕЙСТВИЕ: CALL REDAKT
+    ДЕЙСТВИЕ: Печать СИПРОД
+    ДЕЙСТВИЕ: Сохранить статику
+    КОНЕЦ
+*E
+*END
+*end file
+``````
+ЕКОНЕЦ
