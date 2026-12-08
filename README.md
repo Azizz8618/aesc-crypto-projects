@@ -69,7 +69,7 @@
 | --- | --- | --- |
 | besm-crypto | ГОСТ 28147-89, хеш ГОСТ Р 34.11-94, база паролей тома 203; утилита PLCATALOG печати ПЕРСО-библиотеки | [github.com/Azizz8618/besm-crypto](https://github.com/Azizz8618/besm-crypto) |
 | re-dispak | Исходники ОС ДИСПАК 117/А: точки интеграции криптосервиса, карта зон 2348 (PERSO СИПРОД, FOREX 5.00, GRAFOR и Глиссада-6) | [github.com/Azizz8618/re-dispak](https://github.com/Azizz8618/re-dispak) |
-| dispak | Эмулятор уровня задачи — ежедневная отладка и регрессия (51 испытание); модель плоттера БЕНСОН/НИТИ | [github.com/Azizz8618/dispak](https://github.com/Azizz8618/dispak) |
+| dispak | Эмулятор уровня задачи: ежедневная отладка и регрессия (56 испытаний); объектный перфоратор, оверлеи, модель плоттера БЕНСОН/НИТИ | [github.com/Azizz8618/dispak](https://github.com/Azizz8618/dispak) |
 | simh | Полносистемный эмулятор — проверка системных изменений с загрузкой ОС; обработка BENSON GRP18 и Fortran GP-тесты | [github.com/Azizz8618/simh](https://github.com/Azizz8618/simh) |
 | monitor80-re | Разбор Монитора-80 — загрузчик, каталоги, компилятор Паскаля 15.1 на томе 2348 | [github.com/Azizz8618/monitor80-re](https://github.com/Azizz8618/monitor80-re) |
 | re-siprod | СИПРОД: справочник режимов `*RED`, сборка 98 модулей настоящим МАКРО-БЕМШ, регрессия редактора | [github.com/Azizz8618/re-siprod](https://github.com/Azizz8618/re-siprod) |

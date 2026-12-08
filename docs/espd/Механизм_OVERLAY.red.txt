@@ -156,7 +156,7 @@ MONCARD, regim//, STAND, LIBRA, LIBPUNCH - связка
 *Sre-siprod pascal/scripts/построить-overlay-redakt.sh:
 *S DISPAK=/path/to/dispak построить-overlay-redakt.sh [source.pas]
 [doc.red] [deck.b6]
-*S- source.pas - redakt.pas или другой исходник; 
+*S- source.pas - redakt.pas или другой исходник;
 *S- doc.red - входная разметка RED + E + END; пусто - проба;
 *S- deck.b6 - сохранить колоду вместо запуска.
 *S VOL - scratch (80), LU (40), DISPAK, BESM6_PATH, KEEP_OBJ=1.
@@ -181,7 +181,7 @@ ovl2bin, OVERLA, 0770, page-padded Dubna bin - это
 */
 *1rl
 1. ОТСУТСТВУЕТ X - модуль X не скомпонован, не найден в каталоге
-или неверное имя callname. 
+или неверное имя callname.
 2. ОТСУТСТВУЕТ OVERLAY, ОТСУТСТВУЕТ OVERLAY, ОТСУТСТВУЕТ
 PROGRAM, ОТСУТСТВУЕТ MADLEN, ОТСУТСТВУЕТ ASSEM - неверная
 карта или неподключённая библиотека.
