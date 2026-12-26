@@ -62,17 +62,17 @@
 конвейер документации СИПРОД, библиотека шифрования besm-crypto, исходные
 тексты ОС ДИСПАК (re-dispak) и две эмуляторные среды — dispak и simh.
 Вокруг них работает группа смежных проектов. Сводка по состоянию на
-23.11.26 (новые проекты и изменения в инструментах отмечены в
+26.12.26 (новые проекты и изменения в инструментах отмечены в
 [docs/toolkit.md](docs/toolkit.md)):
 
 | Проект | Роль в плане | Ссылка |
 | --- | --- | --- |
 | besm-crypto | ГОСТ 28147-89, хеш ГОСТ Р 34.11-94, база паролей тома 203; утилита PLCATALOG печати ПЕРСО-библиотеки | [github.com/Azizz8618/besm-crypto](https://github.com/Azizz8618/besm-crypto) |
-| re-dispak | Исходники ОС ДИСПАК 117/А: точки интеграции криптосервиса, карта зон 2348 (PERSO СИПРОД, FOREX 5.00, GRAFOR и Глиссада-6) | [github.com/Azizz8618/re-dispak](https://github.com/Azizz8618/re-dispak) |
-| dispak | Эмулятор уровня задачи: ежедневная отладка и регрессия (56 испытаний); объектный перфоратор, оверлеи, модель плоттера БЕНСОН/НИТИ | [github.com/Azizz8618/dispak](https://github.com/Azizz8618/dispak) |
-| simh | Полносистемный эмулятор — проверка системных изменений с загрузкой ОС; обработка BENSON GRP18 и Fortran GP-тесты | [github.com/Azizz8618/simh](https://github.com/Azizz8618/simh) |
+| re-dispak | Исходники ОС ДИСПАК 117/А: точки интеграции криптосервиса, карта зон 2348 (PERSO СИПРОД, FOREX 5.00, GRAFOR и Глиссада-6); C-срезы MOTT в nanodisp | [github.com/Azizz8618/re-dispak](https://github.com/Azizz8618/re-dispak) |
+| dispak | Эмулятор уровня задачи: ежедневная отладка и регрессия (58 испытаний); объектный перфоратор, оверлеи, модель плоттера БЕНСОН/НИТИ и RPG | [github.com/Azizz8618/dispak](https://github.com/Azizz8618/dispak) |
+| simh | Полносистемный эмулятор: проверка системных изменений с загрузкой ОС; обработка BENSON GRP18, Fortran GP-тесты, эмуляция E10025 (MMU, FPP, VD) | [github.com/Azizz8618/simh](https://github.com/Azizz8618/simh) |
 | monitor80-re | Разбор Монитора-80 — загрузчик, каталоги, компилятор Паскаля 15.1 на томе 2348 | [github.com/Azizz8618/monitor80-re](https://github.com/Azizz8618/monitor80-re) |
-| re-siprod | СИПРОД: справочник режимов `*RED`, сборка 98 модулей настоящим МАКРО-БЕМШ, регрессия редактора | [github.com/Azizz8618/re-siprod](https://github.com/Azizz8618/re-siprod) |
+| re-siprod | СИПРОД: справочник режимов `*RED`, сборка 98 модулей настоящим МАКРО-БЕМШ, сборка SIPROD-P как overlay-модуля, регрессия 53 случаев | [github.com/Azizz8618/re-siprod](https://github.com/Azizz8618/re-siprod) |
 | dubna | Эмулятор системы «Дубна» — смежная операционная среда БЭСМ-6 | [github.com/Azizz8618/dubna](https://github.com/Azizz8618/dubna) |
 | dtran | Дизассемблер бинарников БЭСМ-6; поразрядная сверка эталонов `verify_dtran.pl` | [github.com/Azizz8618/dtran](https://github.com/Azizz8618/dtran) |
 | re-bemsh | Реверс транслятора БЕМШ и МАКРО-БЕМШ Монитора-80 (зоны 0137–0177₈) | [github.com/Azizz8618/re-bemsh](https://github.com/Azizz8618/re-bemsh) |
@@ -87,6 +87,10 @@
 | kalah-re | Игра КАЛАХ: исходник на Паскале-Мониторе, сборка на 2061 и C++-порт | [github.com/Azizz8618/kalah-re](https://github.com/Azizz8618/kalah-re) |
 | ie15 | Эмулятор текстового видеотерминала «Электроника 15ИЭ-00-013» — учебные диалоговые средства | [github.com/Azizz8618/ie15](https://github.com/Azizz8618/ie15) |
 | mc-7401 | Эмулятор растрового графического терминала «Электроника МС 7401» — учебные диалоговые средства | [github.com/Azizz8618/mc-7401](https://github.com/Azizz8618/mc-7401) |
+| nanolang | Экспериментальный язык и среда для генерации кода LLM; целевой C99 для моста nano2p2c | [github.com/Azizz8618/nanolang](https://github.com/Azizz8618/nanolang) |
+| pas2c-metamorph | Самохостинговый компилятор P2C для БЭСМ-6: объектные модули Дубны и PERSO-библиотека для моста nano2p2c | [github.com/Azizz8618/pas2c-metamorph](https://github.com/Azizz8618/pas2c-metamorph) |
+| re-compass | Восстановление СУБД «КОМПАС» для БЭСМ-6: Pascal-слои и нижний уровень на МАРС/БАНДИТ (зона 0657 диска 2348) | [github.com/Azizz8618/re-compass](https://github.com/Azizz8618/re-compass) |
+| vt340 | Исходники симулятора терминала Videoton-340 (внешний проект) | [github.com/Azizz8618/vt340](https://github.com/Azizz8618/vt340) |
 | nano2p2c | Мост NanoLang → C → диалект P2C компилятора pas2c → объектный модуль БЭСМ-6 для Дубны/dispak; 10 эталонов и контролируемые отказы | локально: `tools/nano2p2c/`, методика [docs/nanolang-methodology.md](docs/nanolang-methodology.md) |
 
 Полное описание с назначением, составом и ролью каждого проекта — в
